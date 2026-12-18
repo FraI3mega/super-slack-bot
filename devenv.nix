@@ -18,6 +18,8 @@
     enable = true;
     target = "localhost:3000"; # Replace with your app's host:port
   };
+
+  git-hooks.hooks.eslint.enable = true;
   # https://devenv.sh/git-hooks/
   # git-hooks.hooks.shellcheck.enable = true;
 
