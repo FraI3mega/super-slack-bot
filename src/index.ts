@@ -30,6 +30,14 @@ const app = new App({
     });
   });
 
+  app.command('/roll', async ({ command, ack, respond }) => {
+    // Acknowledge command request
+    await ack();
+
+    await respond(`You rolled a ${Math.floor(Math.random() * 6) + 1}`);
+  });
+
+
   app.message('meow', async ({ message, say }) => {
     // Handle only newly posted messages here
     if (
