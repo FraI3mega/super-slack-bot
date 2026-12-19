@@ -11,7 +11,7 @@ const app = new App({
 (async () => {
   app.event('member_joined_channel', async ({ event, say }) => {
     if (event.channel === process.env.CHANNEL_ID) {
-      await say(`Hi <@${event.user}>, have a nice time`)
+      await say(`Hi <@${event.user}>, have a nice time and try out my commands`)
     }
   })
 
@@ -28,6 +28,15 @@ const app = new App({
         }
       ]
     });
+  });
+
+  app.message('meow', async ({ message, say }) => {
+    // Handle only newly posted messages here
+    if (
+      message.channel === process.env.CHANNEL_ID
+    ) {
+      await say("meow");
+    }
   });
 
   await app.start(process.env.PORT || 3000)
